@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gives/pickups/
+Disallow: /gives/thank-you/
+
+Sitemap: https://alohakammy.github.io/sitemap.xml
