@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Aloha Gives", "item": "https://alohakammy.github.io/gives/"}, {"@type": "ListItem", "position": 2, "name": "Giveaway events", "item": "https://alohakammy.github.io/gives/events/"}]}</script>
 </head>
 <body class="gives">
@@ -32,33 +32,54 @@
   <a class="btn btn-small" href="/gives/donate/">Donate</a>
 </header>
 <main>
-<section class="page-head wrap">
-  <p class="eyebrow">Giveaway events</p>
-  <h1>Free community giveaways</h1>
-  <p class="lede">Everything visitors donate is given away free at community events for local Hawai‘i families. No sign-up, no cost.</p>
+<section class="g-hero">
+  <figure class="g-hero-photo"><img src="/assets/img/colorful-beach-giveaway-day.jpg" alt="Colorful umbrellas and beanbags on white sand under palm trees" fetchpriority="high"></figure>
+  <div class="g-hero-text wrap">
+    <p class="eyebrow">Giveaway events</p>
+    <h1>Free community giveaways</h1>
+    <p class="lede">Beach gear, baby gear, clothing and more, free for local families.</p>
+    <a class="btn btn-big" href="https://www.instagram.com/alohakammyfinds/" rel="noopener">Follow @alohakammyfinds</a>
+    <p class="small hero-note">Dates are posted on Instagram first</p>
+  </div>
 </section>
+
+<section class="wrap narrow" id="get-dates">
+  <div class="g-head"><p class="eyebrow">Maui dates coming soon</p><h2>Get the giveaway dates</h2><span class="g-rule"></span></div>
+  <form id="gdates" class="card form" novalidate>
+    <div class="two">
+      <label>First name<input name="first" autocomplete="given-name" required></label>
+      <label>Last name <span class="opt">(optional)</span><input name="last" autocomplete="family-name"></label>
+    </div>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Phone for texts <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+    <div class="two">
+      <label>Island<select name="island"><option>Maui</option><option>O‘ahu</option><option>Kaua‘i</option><option>Hawai‘i Island</option><option>Moloka‘i</option><option>Lāna‘i</option></select></label>
+      <label>Instagram <span class="opt">(optional)</span><input name="ig" placeholder="@yourhandle" autocapitalize="off"></label>
+    </div>
+    <p class="g-reach">How should we reach you?</p>
+    <div class="checks"><label class="check"><input type="checkbox" name="reach" value="Email me" checked><span>Email me</span></label><label class="check"><input type="checkbox" name="reach" value="Text me"><span>Text me</span></label></div>
+    <p class="form-error" id="gerr" hidden></p>
+    <button class="btn btn-big btn-full g-send" type="submit" id="gsend">Send me the dates</button>
+    <p class="small center g-send-note">We only use your details to share giveaway dates.</p>
+  </form>
+  <div class="card g-thanks" id="gthanks" hidden>
+    <h2>Mahalo! You're on the list.</h2>
+    <p>We'll let you know when the next Maui giveaway is set.</p>
+    <a class="btn btn-big" href="https://www.instagram.com/alohakammyfinds/" rel="noopener">Follow @alohakammyfinds</a>
+  </div>
+</section>
+
 <section class="wrap">
-  <div class="card event-empty">
-    <h2>Maui dates coming soon</h2>
-    <p>We're setting up our first giveaway locations now. Dates and places will be posted here and on Instagram: <a href="https://www.instagram.com/alohakammyfinds/" rel="noopener">instagram.com/alohakammyfinds</a></p>
-  </div>
-  <div class="card soft">
-    <h2>What to expect</h2>
-    <ul class="plain">
-      <li>Tables of beach chairs, snorkel gear, coolers, toys, baby gear and groceries</li>
-      <li>Everything is free, first come first served</li>
-      <li>Bring a bag or two to carry things home</li>
-    </ul>
-  </div>
-  <div class="card soft">
+  <div class="g-head"><p class="eyebrow">What to expect</p><h2>Everything is free</h2><span class="g-rule"></span></div>
+  <ul class="g-chips"><li>🏖️ Beach chairs &amp; coolers</li><li>🤿 Snorkel gear &amp; toys</li><li>👶 Baby gear</li><li>👕 Clothing &amp; shoes</li><li>🛋️ Furniture</li><li>🥫 Groceries</li><li>🎟️ First come, first served</li><li>🛍️ Bring a bag or two</li></ul>
+</section>
+
+<section class="g-cta">
+  <div class="g-cta-card">
     <h2>Have a space to host?</h2>
-    <p>Churches, schools, clubs and community groups: if you'd like to host a giveaway, email <a href="mailto:alohakammy@gmail.com">alohakammy@gmail.com</a>.</p>
-  </div>
-</section><section class="wrap cta">
-  <div class="card cta-card">
-    <h2>Leaving soon?</h2>
-    <p>Your donation could be on the table at the next giveaway.</p>
-    <a class="btn btn-big" href="/gives/donate/">Donate your gear</a>
+    <p>Churches, schools, clubs and community groups are welcome.</p>
+    <a class="btn btn-big" href="mailto:alohakammy@gmail.com?subject=Hosting%20an%20Aloha%20Gives%20giveaway">Email us to host</a>
+    <p class="small"><a href="/gives/donate/">Leaving soon? Donate your gear</a></p>
   </div>
 </section>
 </main>
@@ -76,5 +97,6 @@
   </div>
 </footer>
 
+<script src="/assets/dates.js?v=1"></script>
 </body>
 </html>
