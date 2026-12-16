@@ -209,3 +209,7 @@ main>section.g-cta:last-child{margin-bottom:0!important}
 .g-thanks{text-align:center}
 .g-thanks .btn{margin-top:6px}
 .g-reach{font-weight:700;margin:4px 0 10px}
+/* v8: hero crops */
+.g-hero-photo img[src*="pink-flowers"]{object-position:50% 55%}
+.g-hero-photo img[src*="keiki-sand"]{object-position:50% 40%}
+.g-hero-photo img[src*="napili"]{object-position:50% 70%}
