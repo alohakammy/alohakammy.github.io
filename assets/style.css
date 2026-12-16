@@ -202,3 +202,10 @@ main>section.page-head{margin-top:20px}
 .g-send-note{margin-top:18px}
 main>section.g-hero{margin-top:0}
 .g-steps .num{display:flex;width:44px;height:44px}
+/* v7: no gap between the last pink band and the footer; events thanks card */
+main:has(> .g-cta:last-child) + .foot{margin-top:0}
+main>section.g-cta:last-child{margin-bottom:0!important}
+.g-hero-photo img[src*="rainbow"]{object-position:50% 62%}
+.g-thanks{text-align:center}
+.g-thanks .btn{margin-top:6px}
+.g-reach{font-weight:700;margin:4px 0 10px}
