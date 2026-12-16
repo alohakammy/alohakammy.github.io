@@ -162,3 +162,43 @@ main>section.page-head{margin-top:20px}
 .photo figcaption{position:static;background:none;padding:6px 2px 0;border-radius:0;font-size:.75rem;color:var(--muted);text-align:right}
 .photo{overflow:visible}
 .photo img{border-radius:var(--r)}
+
+/* v6 (Dec 16, 2026): image-led layout like LHS, Aloha Finds pink kept */
+.g-hero{background:var(--pink)}
+.g-hero-photo{margin:0}
+.g-hero-photo img{width:100%;height:clamp(300px,62vw,560px);object-fit:cover;object-position:50% 70%}
+.g-hero-text{padding-top:30px;padding-bottom:40px;text-align:center}
+.g-hero-text h1{max-width:640px;margin-left:auto;margin-right:auto}
+.g-hero-text .lede{margin-bottom:24px}
+.g-head{text-align:center;margin-bottom:26px}
+.g-head h2{margin-bottom:14px}
+.g-rule{display:block;width:72px;height:1px;background:var(--pink-btn-h);margin:0 auto}
+.g-steps{list-style:none;padding:0;margin:0;display:grid;gap:22px}
+.g-steps li{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.g-steps img{width:100%;height:220px;object-fit:cover}
+.g-steps div{padding:18px 20px 22px;text-align:center}
+.g-steps .num{margin:-44px auto 10px;border:4px solid #fff;position:relative}
+.g-steps h3{margin-bottom:.25em}
+.g-steps p{margin:0;color:var(--muted)}
+@media(min-width:860px){.g-steps{grid-template-columns:repeat(3,1fr)}}
+.g-mosaic{display:grid;grid-template-columns:1.6fr 1fr;gap:6px;margin:56px 0!important}
+.g-mosaic img{width:100%;height:clamp(200px,38vw,420px);object-fit:cover}
+.g-chips{list-style:none;padding:0;margin:0 auto 18px;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.g-chips li{font-weight:700;font-size:1rem;display:flex;align-items:center;gap:10px}
+@media(min-width:760px){.g-chips{grid-template-columns:repeat(3,1fr)}}
+.g-more{max-width:760px;margin:10px auto 0;text-align:center}
+.g-more summary{cursor:pointer;font-weight:700;color:var(--navy-2);text-decoration:underline;text-decoration-color:var(--pink-btn);text-underline-offset:3px}
+.g-more p{margin:10px 0 0;color:var(--muted)}
+.g-why{display:grid;gap:26px;align-items:center;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.g-why-photo{margin:0}
+.g-why-photo img{width:100%;height:clamp(240px,40vw,380px);object-fit:cover}
+.g-why-text{padding:6px 24px 28px}
+@media(min-width:800px){.g-why{grid-template-columns:1.1fr 1fr}.g-why-text{padding:28px 32px 28px 0}}
+.g-cta{background:var(--pink);padding:56px 20px;margin:56px 0 0!important}
+.g-cta-card{max-width:560px;margin:0 auto;text-align:center}
+.g-cta-card .btn{margin:8px 0 18px}
+/* donate form: more room around the send button */
+.g-send{margin-top:28px}
+.g-send-note{margin-top:18px}
+main>section.g-hero{margin-top:0}
+.g-steps .num{display:flex;width:44px;height:44px}
