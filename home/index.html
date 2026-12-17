@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Home Base</title>
+<meta name="apple-mobile-web-app-title" content="Home Base">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#00485C">
+<link rel="apple-touch-icon" href="https://theluxuryhealthspa.com/wp-content/uploads/2026/12/home-base-apple-touch-icon.png">
+<link rel="icon" href="https://theluxuryhealthspa.com/wp-content/uploads/2026/12/home-base-apple-touch-icon.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#008A96,#00485C);font-family:-apple-system,system-ui,sans-serif;color:#FAF4EA;text-align:center}
+.box{padding:32px 24px;max-width:360px}
+img{width:120px;height:120px;border-radius:28px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+h1{font-size:28px;margin:18px 0 6px}
+p{font-size:16px;line-height:1.5;color:#E6F2F3;margin:8px 0}
+.go{display:inline-block;margin-top:18px;background:#FDE9BA;color:#00485C;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:14px}
+.steps{background:rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;margin-top:18px;text-align:left;font-size:15px}
+</style></head>
+<body><div class="box">
+<img src="https://theluxuryhealthspa.com/wp-content/uploads/2026/12/home-base-apple-touch-icon.png" alt="">
+<h1>Home Base</h1>
+<p id="msg">Our family's calendar, to-dos, chores and money.</p>
+<div class="steps" id="steps"><b>Put it on your Home Screen</b><br>1. Tap the Share button below.<br>2. Tap <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>. The Dream Shack icon is set for you.</div>
+<a class="go" id="go" href="#">Open Home Base</a>
+</div>
+<script>
+var q=new URLSearchParams(location.search),u=q.get('u');
+var url='https://script.google.com/macros/'+(u&&/^\d$/.test(u)?'u/'+u+'/':'')+'s/AKfycbzCF6gZ96DxxZ7hwLj3zuswxmUmzgB1zhDoaymycbfJsUewgViKHbhipjMhT8uWw9kXGg/exec';
+document.getElementById('go').href=url;
+var standalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+if(standalone){document.getElementById('steps').style.display='none';document.getElementById('msg').textContent='Opening…';location.replace(url);}
+</script>
+</body></html>
