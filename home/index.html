@@ -29,6 +29,7 @@ p{font-size:16px;line-height:1.5;color:#E6F2F3;margin:8px 0}
 <script>
 var q=new URLSearchParams(location.search),u=q.get('u');
 var url='https://script.google.com/macros/'+(u&&/^\d$/.test(u)?'u/'+u+'/':'')+'s/AKfycbzCF6gZ96DxxZ7hwLj3zuswxmUmzgB1zhDoaymycbfJsUewgViKHbhipjMhT8uWw9kXGg/exec';
+var kk=q.get('k');if(kk&&/^[A-Za-z0-9]+$/.test(kk))url+='?k='+kk;
 document.getElementById('go').href=url;
 var standalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
 if(standalone){document.getElementById('steps').style.display='none';document.getElementById('msg').textContent='Opening…';location.replace(url);}
