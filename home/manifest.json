@@ -1,0 +1,10 @@
+{
+  "id": "/home/",
+  "name": "Home Base",
+  "short_name": "Home Base",
+  "display": "standalone",
+  "scope": "/home/",
+  "background_color": "#00485C",
+  "theme_color": "#00485C",
+  "icons": [{ "src": "icon.jpg", "sizes": "any", "type": "image/jpeg" }]
+}
