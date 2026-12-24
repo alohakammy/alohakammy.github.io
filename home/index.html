@@ -19,12 +19,13 @@ img{width:120px;height:120px;border-radius:28px;box-shadow:none}
 h1{font:400 40px/1 "Instrument Serif",Georgia,serif;margin:18px 0 6px}
 p{font-size:16px;line-height:1.5;color:#5f6368;margin:8px 0}
 .go{display:inline-block;margin-top:18px;background:#111;color:#fff;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:14px}
-.go.alt{background:none;color:#111;border:1px solid #cfcfcc;margin-left:8px}button.go{border:0;font:inherit;font-weight:800;cursor:pointer}#pop{display:none;background:#f0f0ee;border-radius:16px;padding:16px;margin-top:18px}#pop b{font-size:18px}.steps{background:#f0f0ee;border-radius:16px;padding:14px 16px;margin-top:18px;text-align:left;font-size:15px}
+.go.alt{background:none;color:#111;border:1px solid #cfcfcc;margin-left:8px}button.go{border:0;font:inherit;font-weight:800;cursor:pointer}#pop{display:none;background:#f0f0ee;border-radius:16px;padding:16px;margin-top:18px}#pop b{font-size:18px}.bar{display:none;width:120px;height:4px;border-radius:4px;background:#e6e6e3;margin:22px auto 0;overflow:hidden}.bar i{display:block;width:45%;height:100%;border-radius:4px;background:#12b5ad;animation:b 1.1s ease-in-out infinite alternate}@keyframes b{from{transform:translateX(-20%)}to{transform:translateX(145%)}}@media(prefers-reduced-motion:reduce){.bar i{animation:none;width:100%}}#pop{background:#def5f3!important}#pop p{color:#111}#pop .go{background:#12b5ad;color:#111}.opening .bar{display:block}.opening #pop,.opening #steps,.opening #go{display:none!important}.steps{background:#f0f0ee;border-radius:16px;padding:14px 16px;margin-top:18px;text-align:left;font-size:15px}
 </style></head>
 <body><div class="box">
 <img src="icon-v3.png" alt="">
 <h1>Home Base</h1><p style="margin:0;font-weight:600">Family HQ</p>
 <p id="msg">Our family's calendar, to-dos, chores and money.</p>
+<div class="bar" aria-hidden="true"><i></i></div>
 <div class="steps" id="steps"><b>Put it on your Home Screen</b><br>1. Tap the Share button below.<br>2. Tap <b>Add to Home Screen</b>.<br>3. Tap <b>Add</b>. The icon is set for you.</div>
 <div id="pop"><b>Pop-ups</b><p id="pmsg">See plans, to-dos and reminders pop up on this phone.</p><button class="go" id="pon">Turn on pop-ups</button></div>
 <a class="go" id="go" href="#">Open Home Base</a>
@@ -57,10 +58,21 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(f
 el('pon').onclick=turnOn;
 if(standalone||(can&&!ios)){
  if(standalone)el('steps').style.display='none';
- if(can){el('pop').style.display='block';if(ls('hb_pop')==='1'&&Notification.permission==='granted'){el('pmsg').textContent='Pop-ups are on for this phone.';el('pon').textContent='Set up again';}}
- else if(standalone){el('pop').style.display='block';el('pon').style.display='none';el('pmsg').textContent='To get pop-ups, remove this icon and add Home Base to your Home Screen again. iPhones need iOS 16.4 or newer.';}
+ /* Once pop-ups are on, this page only says Opening and goes straight in. The box comes back only if this phone's pop-ups stop working. */
  var on=ls('hb_pop')==='1'&&can&&Notification.permission==='granted';
- if(standalone&&(on||ls('hb_seen')==='1')){el('msg').textContent='Opening…';leave=setTimeout(function(){location.replace(url);},1800);}
+ var ask=function(){
+  document.body.className='';
+  if(can)el('pop').style.display='block';
+  else if(standalone){el('pop').style.display='block';el('pon').style.display='none';el('pmsg').textContent='To get pop-ups, remove this icon and add Home Base to your Home Screen again. iPhones need iOS 16.4 or newer.';}
+ };
+ var enter=function(){location.replace(url);setTimeout(function(){document.body.className='';el('msg').textContent='Taking a while? Tap the button.';},9000);};
+ if(on&&standalone){
+  var done=false,next=function(ok){if(done)return;done=true;if(ok)enter();else{ls('hb_pop','');el('msg').textContent='Pop-ups turned off on this phone.';ask();}};
+  document.body.className='opening';el('msg').textContent='Opening…';setTimeout(function(){next(true);},900);
+  navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription();}).then(function(x){next(!!x);}).catch(function(){next(true);});
+ }else if(!on){
+  ask();if(standalone&&ls('hb_seen')==='1'){el('msg').textContent='Opening…';leave=setTimeout(enter,3500);}
+ }
  el('go').onclick=function(){ls('hb_seen','1');};
 }
 </script>
